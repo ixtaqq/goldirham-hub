@@ -1,123 +1,190 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-side="figures">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Goldirham</title>
   <meta name="description" content="Goldirham is four market-research tools built by one developer: Insight, Stack, Lens and Filings. Code computes every figure, and every figure says where it came from." />
-  <meta name="theme-color" content="#2a0910" />
+  <meta property="og:title" content="Goldirham" />
+  <meta property="og:description" content="Four market-research tools on a page with two sides: the figures, and where they came from." />
+  <meta name="theme-color" content="#ffffff" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <script>document.documentElement.classList.add("js");</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Reem+Kufi:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=JetBrains+Mono&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/src/styles.css" />
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <canvas id="loom" aria-hidden="true"></canvas>
+  <a class="skip" href="#insight">Skip to the tools</a>
 
-  <header class="nav" id="top">
+  <header class="bar">
     <a class="wordmark" href="#top">Goldirham</a>
-    <nav aria-label="Tools">
-      <ul class="nav-list">
-        <li><a href="#insight" data-nav="insight"><span class="code">INS</span><span class="nav-name">Insight</span></a></li>
-        <li><a href="#stack" data-nav="stack"><span class="code">STK</span><span class="nav-name">Stack</span></a></li>
-        <li><a href="#lens" data-nav="lens"><span class="code">LNS</span><span class="nav-name">Lens</span></a></li>
-        <li><a href="#filings" data-nav="filings"><span class="code">FIL</span><span class="nav-name">Filings</span></a></li>
-        <li><a href="#code" data-nav="code"><span class="code">SRC</span><span class="nav-name">Code</span></a></li>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#insight" data-nav="insight">Insight</a></li>
+        <li><a href="#stack" data-nav="stack">Stack</a></li>
+        <li><a href="#lens" data-nav="lens">Lens</a></li>
+        <li><a href="#filings" data-nav="filings">Filings</a></li>
+        <li><a href="#code" data-nav="code">Code</a></li>
       </ul>
     </nav>
-    <div class="fell" aria-hidden="true"><span class="fell-line"></span></div>
+    <div class="sides" role="group" aria-label="Side of the page">
+      <button type="button" data-side-to="figures" aria-pressed="true">Figures</button>
+      <button type="button" data-side-to="sources" aria-pressed="false">Sources</button>
+    </div>
   </header>
 
   <main id="main">
-    <section class="hero" data-section="hero" aria-labelledby="hero-title">
-      <div class="hero-inner">
-        <h1 id="hero-title" class="display"><span>Code owns</span> <span>the numbers.</span></h1>
-        <p class="hero-sub">Goldirham is four market-research tools built by one developer. Language models read and summarise. Code computes every figure, and every figure says where it came from.</p>
-        <ul class="ledger" id="ledger" aria-label="The four tools"></ul>
+    <section class="leaf hero" id="top" data-leaf data-die="insight" aria-labelledby="hero-title">
+      <div class="face front">
+        <div class="hero-main">
+          <div class="hero-text">
+            <h1 id="hero-title">Code owns the numbers.</h1>
+            <p class="lead">Goldirham is four market-research tools built by one developer. Language models read and summarise. Code computes every figure.</p>
+            <p class="quiet">Flip the coin to see where the figures came from.</p>
+          </div>
+          <div class="coin-slot" id="coin-slot"></div>
+        </div>
+        <ul class="tools4" aria-label="The four tools"><!--@toolsFront--></ul>
+      </div>
+      <div class="face back">
+        <div class="hero-main">
+          <div class="hero-text">
+            <p class="h1">Every figure says where it came from.</p>
+            <p class="lead">This side of the page holds the files, formulas, passages and reports.</p>
+            <p class="quiet">Flip it back for the figures.</p>
+          </div>
+          <div class="coin-slot"></div>
+        </div>
+        <ul class="tools4" aria-label="Where the four figures come from"><!--@toolsBack--></ul>
       </div>
     </section>
 
-    <section class="sec" id="insight" data-section="insight" aria-labelledby="insight-title">
-      <div class="sec-head">
-        <h2 id="insight-title" class="product-name">Insight</h2>
-        <p class="lead">A research desk for the AI build-out. 234 assets, 26 of them scored on upside, safety and AI exposure.</p>
-        <p class="actions"><a class="btn" href="https://goldirham-insight.vercel.app/">Open Insight <svg class="arrow" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true" focusable="false"><path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a> <a class="link" href="https://github.com/ixtaqq/Goldirham-Insight">GitHub</a></p>
+    <section class="leaf" id="insight" data-leaf data-nav-stop="insight" data-die="insight" aria-labelledby="insight-title">
+      <div class="face front">
+        <div class="two">
+          <div class="intro">
+            <h2 id="insight-title">Insight</h2>
+            <p class="lead">A research desk for the AI build-out. 234 assets, 26 of them scored on upside, safety and AI exposure.</p>
+            <p class="links"><a href="https://goldirham-insight.vercel.app/">Open Insight</a> <a href="https://github.com/ixtaqq/Goldirham-Insight">GitHub</a></p>
+          </div>
+          <div class="stackup">
+            <h3>Rank 26 assets your way.</h3>
+            <p>Each asset is scored from 0 to 10 on what could go right, what could go wrong, and how tied it is to the AI build-out. Set the weights and the list re-ranks. The line under each name is its score.</p>
+          </div>
+        </div>
+        <fieldset class="weights" id="weights"><legend class="sr-only">Weights</legend><!--@weights--></fieldset>
+        <div>
+          <ol class="board" id="board" aria-label="26 assets, highest blend first"><!--@board--></ol>
+          <p id="board-empty" hidden>Every weight is at zero, so there is nothing to rank. Raise any weight above zero.</p>
+        </div>
+        <div>
+          <p class="small quiet">Editorial scores from lib/assets.ts, each one marked not reviewed. Not financial advice.</p>
+          <button type="button" class="turn" data-turn>See all 78 scores</button>
+        </div>
       </div>
-
-      <div class="label wide">
-        <h3>Rank 26 assets your way.</h3>
-        <p>Insight scores every research asset from 0 to 10 on three questions: what could go right, what could go wrong, and how tied it is to the AI build-out. Set the weights and the board re-ranks with the formula Insight uses.</p>
-        <fieldset class="weights" id="weights">
-          <legend class="sr-only">Weights</legend>
-        </fieldset>
-        <div class="board-wrap">
-          <table class="board" id="board">
-            <caption class="sr-only">Assets ranked by weighted blend</caption>
-            <thead><tr><th scope="col">Rank</th><th scope="col">Asset</th><th scope="col" class="num"><span class="long">Upside</span><span class="short" aria-hidden="true">U</span></th><th scope="col" class="num"><span class="long">Safety</span><span class="short" aria-hidden="true">S</span></th><th scope="col" class="num">AI</th><th scope="col" class="num">Blend</th></tr></thead>
-            <tbody></tbody>
+      <div class="face back">
+        <div class="two">
+          <h3>The 78 scores behind the ranking.</h3>
+          <div class="stackup">
+            <p>Copied from lib/assets.ts in <a href="https://github.com/ixtaqq/Goldirham-Insight">ixtaqq/Goldirham-Insight</a>. The blend is the weighted mean at the weights you set. Ties keep Insight's own order.</p>
+            <p class="num" id="formula" aria-live="polite"></p>
+          </div>
+        </div>
+        <div>
+          <div class="scores-head" aria-hidden="true"><div><span>Asset</span><span>Upside</span><span>Safety</span><span>AI</span><span>Blend</span></div><div><span>Asset</span><span>Upside</span><span>Safety</span><span>AI</span><span>Blend</span></div></div>
+          <table class="scores num" id="scores" role="table">
+            <thead class="sr-only" role="rowgroup"><tr role="row"><th role="columnheader">Asset</th><th role="columnheader">Upside</th><th role="columnheader">Safety</th><th role="columnheader">AI exposure</th><th role="columnheader">Blend</th></tr></thead>
+            <tbody role="rowgroup"><!--@scores--></tbody>
           </table>
-          <p class="empty" id="board-empty" hidden>Every weight is at zero, so there is nothing to rank. Raise any weight above zero.</p>
         </div>
-        <p class="formula" id="formula" aria-live="polite"></p>
-        <p class="actions"><button class="btn ghost" id="board-more" type="button" aria-expanded="false">Show all 26</button> <a class="link" id="blend-link" href="https://goldirham-insight.vercel.app/?rank=custom&amp;w=3-3-3">Open this blend in Insight <svg class="arrow" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true" focusable="false"><path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a></p>
-        <p class="note">Editorial scores from Goldirham Insight (<code>lib/assets.ts</code>), each one marked not reviewed. Ties keep Insight's own order. Not financial advice.</p>
+        <p class="links"><a id="blend-link" href="https://goldirham-insight.vercel.app/?rank=custom&amp;w=3-3-3">Open this blend in Insight</a> <button type="button" class="turn" data-turn>Back to the ranking</button></p>
       </div>
     </section>
 
-    <section class="sec" id="stack" data-section="stack" aria-labelledby="stack-title">
-      <div class="sec-head">
-        <h2 id="stack-title" class="product-name">Stack</h2>
-        <p class="lead">A morning brief on the chips, power and capital behind AI, sent on Telegram at the hour you choose.</p>
-        <p class="actions"><a class="btn" href="https://goldirham-stack.vercel.app/">Open Stack <svg class="arrow" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true" focusable="false"><path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a> <a class="link" href="https://goldirham-stack.vercel.app/briefing/">Read the latest brief</a> <a class="link" href="https://github.com/ixtaqq/ai-infra-digest">GitHub</a></p>
+    <section class="leaf" id="stack" data-leaf data-nav-stop="stack" data-die="stack" aria-labelledby="stack-title">
+      <div class="face front">
+        <div class="two">
+          <div class="intro">
+            <h2 id="stack-title">Stack</h2>
+            <p class="lead">A morning brief on the chips, power and capital behind AI, sent on Telegram at the hour you choose.</p>
+            <p class="links"><a href="https://goldirham-stack.vercel.app/">Open Stack</a> <a href="https://goldirham-stack.vercel.app/briefing/">Latest brief</a> <a href="https://github.com/ixtaqq/ai-infra-digest">GitHub</a></p>
+          </div>
+          <div class="stackup">
+            <h3>Sixty-eight feeds in. One brief out.</h3>
+            <p>Every story is scored from 1 to 10 for relevance. Repeats and anything under 4 are dropped.</p>
+            <ol class="run" id="run-list"><!--@run--></ol>
+            <p class="small quiet">Illustrative run with sample headlines, not today's news.</p>
+            <button type="button" class="turn" data-turn>See the eight stages</button>
+          </div>
+        </div>
       </div>
-
-      <div class="label">
-        <h3>Sixty-eight feeds in. One brief out.</h3>
-        <p>Stack reads 68 RSS feeds and the SEC filings of 35 companies, drops repeats and off-topic stories, sorts the rest into ten sectors from power to models, and sends one digest to Telegram at the hour each reader picks.</p>
-        <ol class="pipeline" id="pipeline"></ol>
-      </div>
-
-      <div class="label">
-        <h3>What one run keeps.</h3>
-        <ul class="headlines" id="headlines"></ul>
-        <p class="note">Illustrative run. Sample headlines, not today's news.</p>
+      <div class="face back">
+        <div class="two">
+          <h3>Eight stages, from feed to phone.</h3>
+          <p>Stack reads 68 RSS feeds and the SEC filings of 35 companies, sorts what is left into ten sectors, and sends one digest. File names are from <a href="https://github.com/ixtaqq/ai-infra-digest">ixtaqq/ai-infra-digest</a>.</p>
+        </div>
+        <ol class="defs"><!--@stages--></ol>
+        <button type="button" class="turn" data-turn>Back to the run</button>
       </div>
     </section>
 
-    <section class="sec" id="lens" data-section="lens" aria-labelledby="lens-title">
-      <div class="sec-head">
-        <h2 id="lens-title" class="product-name">Lens</h2>
-        <p class="lead">Numbers before narrative. One private briefing before 08:00 in Kuala Lumpur, every figure computed in Python.</p>
-        <p class="actions"><a class="btn" href="https://goldirham-lens.vercel.app/">Open Lens <svg class="arrow" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true" focusable="false"><path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a></p>
-      </div>
-
-      <div class="label wide">
-        <h3>A figure goes up only after it passes.</h3>
-        <p>One setup from the Lens v2 demo market: checked, computed and sent, then taken down the next morning when its price could not be confirmed.</p>
-        <div class="steps" id="steps" role="group" aria-label="Stages of the setup"></div>
-        <p class="step-text" id="step-text" aria-live="polite"></p>
-        <div class="ticket" id="ticket">
-          <div class="ticket-head"><span class="ticket-sym">KSTL</span><span class="ticket-name">Kestrel Systems</span><span class="tag">Demo data</span></div>
-          <dl class="ticket-grid" id="ticket-grid"></dl>
+    <section class="leaf" id="lens" data-leaf data-nav-stop="lens" data-die="lens" aria-labelledby="lens-title">
+      <div class="face front">
+        <div class="two">
+          <div class="intro">
+            <h2 id="lens-title">Lens</h2>
+            <p class="lead">Numbers before narrative. One private briefing before 08:00 in Kuala Lumpur, every figure computed in Python.</p>
+            <p class="links"><a href="https://goldirham-lens.vercel.app/">Open Lens</a></p>
+          </div>
+          <div class="stackup">
+            <h3>A figure goes up only after it passes.</h3>
+            <p>One setup from the Lens v2 demo market, KSTL in US dollars: checked, computed and sent, then taken down the next morning when its price could not be confirmed.</p>
+          </div>
         </div>
-        <p class="actions"><button class="btn ghost" id="replay" type="button">Run the morning again</button></p>
+        <div class="morning" id="morning" data-levels data-withdrawn>
+          <ol class="steps" id="steps" aria-label="Stages of the setup"><!--@steps--></ol>
+          <p class="lead step-text" id="step-text" aria-live="polite">Next morning the price sources disagree on KSTL's close. The setup comes down, and the briefing names the reason.</p>
+          <div class="ladder"><!--@ladder--></div>
+          <p><span class="status" id="status">Withdrawn: disputed_bar.</span> <span class="quiet" id="ratio">Risk 3.50, reward 10.50, a ratio of 3.00.</span></p>
+        </div>
+        <p class="links"><button type="button" class="again" id="replay">Run the morning again</button> <button type="button" class="turn" data-turn>See each source</button></p>
       </div>
+      <div class="face back">
+        <div class="two">
+          <h3>Fourteen fields, fourteen sources.</h3>
+          <p>Demo data, generated by the real Lens v2 pipeline from a seeded synthetic market. Nothing here is a real price, a real portfolio or advice.</p>
+        </div>
+        <dl class="defs"><!--@fields--></dl>
+        <button type="button" class="turn" data-turn>Back to the setup</button>
+      </div>
+    </section>
 
-      <div class="label">
-        <h3>Most mornings, nothing new.</h3>
-        <p>Lens v2 collects public prices for crypto, US stocks and ETFs, and Bursa Malaysia, cross-checks them, and computes indicators, setups and portfolio state in Python. One briefing goes to a private Telegram chat before 08:00 in Kuala Lumpur. A day with no setups is a normal day, and the briefing says so once.</p>
-        <ul class="days">
-          <li class="is-on"><span class="day-kind">Quiet day</span><span class="day-date">Wed 14 Oct</span><span class="day-n">0 setups</span></li>
-          <li><span class="day-kind">Setup day</span><span class="day-date">Thu 15 Oct</span><span class="day-n">1 setup</span></li>
-          <li class="is-miss"><span class="day-kind">Degraded data</span><span class="day-date">Fri 16 Oct</span><span class="day-n">2 disputed</span></li>
-        </ul>
-        <figure class="brief">
-          <figcaption>Goldirham Lens · sent 07:01 MYT · demo data</figcaption>
-          <div class="brief-body">
-            <p><strong>Goldirham Lens · Wed 14 Oct 2026</strong><br />Data as of Crypto (UTC) 12 Oct · Bursa 13 Oct · US 13 Oct<br />Data: every source verified.</p>
-            <p><strong>Portfolio · MYR 184,495.40</strong> <span class="dim">FX dated 13 Oct</span><br />
+    <section class="leaf" id="quiet" data-leaf data-die="lens" aria-labelledby="quiet-title">
+      <div class="face front">
+        <div class="two">
+          <div class="stackup">
+            <h3 id="quiet-title">Most mornings, nothing new.</h3>
+            <p>Lens cross-checks public prices for crypto, US stocks and ETFs, and Bursa Malaysia. A day with no setups is a normal day, and the briefing says so once.</p>
+          </div>
+          <div class="stackup">
+            <ul class="big"><!--@days--></ul>
+            <p class="small quiet">Three mornings from the demo market.</p>
+            <button type="button" class="turn" data-turn>Read Wednesday's briefing</button>
+          </div>
+        </div>
+      </div>
+      <div class="face back">
+        <div class="two">
+          <div class="stackup">
+            <h3>Wednesday's briefing, as sent.</h3>
+            <p>Sent 07:01 MYT. Demo data, generated by the real pipeline from a synthetic market.</p>
+            <button type="button" class="turn" data-turn>Back to the three mornings</button>
+          </div>
+          <div class="brief">
+            <p><b>Goldirham Lens · Wed 14 Oct 2026</b><br />Data as of Crypto (UTC) 12 Oct · Bursa 13 Oct · US 13 Oct<br />Data: every source verified.</p>
+            <p><b>Portfolio · MYR 184,495.40</b> FX dated 13 Oct<br />
             HOLD 9000.KL MYR 2.32 (13 Oct) −0.4% · 19.5% of portfolio · +26.0% unrealised<br />
             HOLD 9001.KL MYR 8.79 (13 Oct) +1.3% · 16.2% of portfolio · +7.2% unrealised<br />
             HOLD 9002.KL MYR 11.24 (13 Oct) +0.2% · 16.4% of portfolio · +6.0% unrealised<br />
@@ -125,108 +192,187 @@
             HOLD NRTH USD 470.54 (13 Oct) −0.6% · 15.8% of portfolio · +4.1% unrealised<br />
             HOLD ORBT USD 94.72 (13 Oct) −0.8% · 15.9% of portfolio · +7.1% unrealised<br />
             Exposure: crypto 16.2% · etf 35.3% · stock 48.5%</p>
-            <p><strong>What changed</strong><br />• BLOK-USD moved +3.3%</p>
-            <p><strong>Setups</strong><br />No new setups today. Most days look like this, and that is the point.</p>
-            <p><strong>Market</strong><br />Regime: risk-on · 75.0% of watchlist above its 200-day average<br />Crypto Fear &amp; Greed: 58 (Greed)</p>
-            <p class="dim">Research and decision support only. Not financial advice. Goldirham Lens never places trades. Targets are scenarios, and gaps can exceed a planned stop.</p>
+            <p><b>What changed</b><br />• BLOK-USD moved +3.3%</p>
+            <p><b>Setups</b><br />No new setups today. Most days look like this, and that is the point.</p>
+            <p><b>Market</b><br />Regime: risk-on · 75.0% of watchlist above its 200-day average<br />Crypto Fear &amp; Greed: 58 (Greed)</p>
+            <p>Research and decision support only. Not financial advice. Goldirham Lens never places trades. Targets are scenarios, and gaps can exceed a planned stop.</p>
           </div>
-        </figure>
-        <p class="note">Demo data, generated by the real Lens v2 pipeline from a seeded synthetic market. Nothing here is a real price, a real portfolio or advice.</p>
-      </div>
-
-      <div class="label">
-        <h3>Its own backtest, published.</h3>
-        <p>The v1 pullback rules were tested on real prices for 12 assets, September 2022 to October 2026. They did not beat random entries with the same stops and targets. The report sits in the repo anyway, and no strategy produces setups until its exact version has one.</p>
-        <div class="versus">
-          <div class="vs miss"><span class="vs-n">0.03R</span><span class="vs-u">average per resolved trade, v1 rules</span><span class="src">reports/pullback_in_uptrend-52df5d457a0c.md. 106 resolved trades; 90% interval −0.25R to 0.30R.</span></div>
-          <div class="vs"><span class="vs-n">0.27R</span><span class="vs-u">average for random entries</span><span class="src">Same report. 100 runs with the same stops and targets; 5th to 95th percentile −0.02R to 0.57R.</span></div>
         </div>
       </div>
     </section>
 
-    <section class="sec" id="filings" data-section="filings" aria-labelledby="filings-title">
-      <div class="sec-head">
-        <h2 id="filings-title" class="product-name">Filings</h2>
-        <p class="lead">Ask the 10-K and 10-Q filings of twelve AI-infrastructure companies. It cites the passage, or it declines.</p>
-        <p class="actions"><a class="btn" href="https://ixtaqq.github.io/goldirham-filings/">Open Filings <svg class="arrow" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true" focusable="false"><path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a> <a class="link" href="https://github.com/ixtaqq/goldirham-filings">GitHub</a></p>
-      </div>
-
-      <div class="label wide">
-        <h3>Answers from SEC filings, cited to the passage.</h3>
-        <p>A local MCP server, so Claude Desktop or any MCP client can call it. EDGAR is free, and embeddings and answers come from local models through Ollama. Ask about a quarter it holds and the answer cites the exact characters it read. Ask about one it doesn't, and it says so.</p>
-        <div class="switch" role="group" aria-label="Example question">
-          <button type="button" class="switch-btn" data-qa="answered" aria-pressed="true">Indexed quarter</button>
-          <button type="button" class="switch-btn" data-qa="abstained" aria-pressed="false">Quarter not indexed</button>
+    <section class="leaf" id="backtest" data-leaf data-die="lens" aria-labelledby="backtest-title">
+      <div class="face front">
+        <div class="two">
+          <div class="stackup">
+            <h3 id="backtest-title">Its own backtest did not beat random entries. It is published anyway.</h3>
+            <p>The v1 pullback rules were tested on real prices for 12 assets, September 2022 to October 2026. No strategy produces setups until its exact version has a report.</p>
+          </div>
+          <div class="stackup">
+            <ul class="big"><!--@backtest--></ul>
+            <p class="small quiet">reports/pullback_in_uptrend-52df5d457a0c.md</p>
+            <button type="button" class="turn" data-turn>See the ranges</button>
+          </div>
         </div>
-        <div class="qa" id="qa" aria-live="polite"></div>
-        <p class="note">Unedited output of <code>filings answer</code>, captured 7 November 2026. Full JSON in <code>site/examples/</code>.</p>
       </div>
-
-      <div class="label">
-        <h3>Six read-only tools for any MCP client.</h3>
-        <dl class="tools" id="tools"></dl>
+      <div class="face back">
+        <div class="two">
+          <div class="stackup">
+            <h3>Each average sits inside the other's range.</h3>
+            <p>R is the amount risked on a trade. The upright line is zero, or break-even.</p>
+            <button type="button" class="turn" data-turn>Back to the result</button>
+          </div>
+          <div class="stackup"><!--@ranges--></div>
+        </div>
       </div>
+    </section>
 
-      <div class="label">
-        <h3>Measured on 25 held-out questions. Three of five targets missed.</h3>
-        <p>Questions drafted from filings no tuning run had used, checked by hand, run once.</p>
-        <div class="board-wrap">
-          <table class="results" id="results">
-            <thead><tr><th scope="col">Metric</th><th scope="col" class="num">v1.0</th><th scope="col" class="num">Target</th><th scope="col">Result</th></tr></thead>
-            <tbody></tbody>
+    <section class="leaf" id="filings" data-leaf data-nav-stop="filings" data-die="filings" aria-labelledby="filings-title">
+      <div class="face front">
+        <div class="two">
+          <div class="intro">
+            <h2 id="filings-title">Filings</h2>
+            <p class="lead">Ask the 10-K and 10-Q filings of twelve AI-infrastructure companies. It cites the passage, or it declines.</p>
+            <p class="links"><a href="https://ixtaqq.github.io/goldirham-filings/">Open Filings</a> <a href="https://github.com/ixtaqq/goldirham-filings">GitHub</a></p>
+          </div>
+          <div class="stackup">
+            <div class="pick" role="group" aria-label="Example question">
+              <button type="button" data-qa="answered" aria-pressed="true">A quarter it holds</button>
+              <button type="button" data-qa="abstained" aria-pressed="false">A quarter it doesn't</button>
+            </div>
+            <div aria-live="polite">
+              <div class="qa" data-kind="answered">
+                <p class="quiet">What did NVIDIA report as Data Center revenue in its 10-Q for the quarter ended July 26, 2026?</p>
+                <p class="answer">NVIDIA reported Data Center revenue of $89,023 million for the quarter ended July 26, 2026.</p>
+              </div>
+              <div class="qa" data-kind="abstained" hidden>
+                <p class="quiet">What did NVIDIA report as Data Center revenue for the quarter ended October 31, 2027?</p>
+                <p class="answer">The filings in the index don't answer this.</p>
+              </div>
+            </div>
+            <button type="button" class="turn" data-turn>See the passage it read</button>
+          </div>
+        </div>
+      </div>
+      <div class="face back">
+        <div class="qa two" data-kind="answered">
+          <div class="stackup">
+            <h3>The exact characters it read.</h3>
+            <p>NVDA 10-Q, period ended 2026-07-26, Part I Item 1, characters 55,068 to 56,837. <a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm">Open it on EDGAR</a></p>
+          </div>
+          <pre tabindex="0" aria-label="Cited passage">(Unaudited)
+(In millions)
+Revenue by Market Platform
+Data Center | $ | <mark>89,023</mark> | $ | 41,096 | $ | 164,269 | $ | 80,208
+Hyperscale | 48,710 | 24,168 | 91,761 | 46,428
+AI Clouds, Industrial, &amp; Enterprise | 40,313 | 16,928 | 72,508 | 33,780</pre>
+        </div>
+        <div class="qa two" data-kind="abstained" hidden>
+          <h3>Nothing on this side.</h3>
+          <p>No borrowed quarter and no guess. The note gives the reason: no indexed filing matches the question.</p>
+        </div>
+        <div>
+          <p class="small quiet">Unedited output of filings answer, captured 7 November 2026. Full JSON in site/examples/.</p>
+          <button type="button" class="turn" data-turn>Back to the answer</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="leaf" id="results" data-leaf data-die="filings" aria-labelledby="results-title">
+      <div class="face front">
+        <div class="two">
+          <div class="stackup">
+            <h3 id="results-title">Three of five targets missed.</h3>
+            <p>Measured on 25 held-out questions, drafted from filings no tuning run had used, checked by hand and run once.</p>
+            <button type="button" class="turn" data-turn>See the limits</button>
+          </div>
+          <table class="results">
+            <thead><tr><th scope="col">Result</th><th scope="col">Measure</th><th scope="col">Target</th><th scope="col"><span class="sr-only">Met or missed</span></th></tr></thead>
+            <tbody><!--@results--></tbody>
           </table>
         </div>
-        <p class="note">Sources: <code>eval-all-2026-11-06-heldout-v1.json</code> and <code>retrieval-all-2026-11-06-heldout-v1.json</code>. With 4 unanswerable and 21 answerable questions, one item moves a rate by 4 to 25 points.</p>
-        <h4>What it doesn't do yet</h4>
-        <ul class="limits">
-          <li><strong>No 20-F filers.</strong> TSM, ASML and ARM aren't covered.</li>
-          <li><strong>Comparisons sit side by side.</strong> Each filing is answered on its own, and the answer doesn't compare them.</li>
-          <li><strong>A figure can carry the wrong duration.</strong> One held-out answer gave a nine-month total as the quarter's.</li>
-          <li><strong>The model is small.</strong> qwen3:8b wrongly declined 2 of 21 answerable held-out questions.</li>
-          <li><strong>Most eval questions are unchecked.</strong> Only the 25 held-out questions were checked by hand.</li>
-        </ul>
       </div>
+      <div class="face back">
+        <div class="two">
+          <div class="stackup">
+            <h3>What it doesn't do yet.</h3>
+            <p>Results come from eval-all-2026-11-06-heldout-v1.json and retrieval-all-2026-11-06-heldout-v1.json. With 4 unanswerable and 21 answerable questions, one item moves a rate by 4 to 25 points.</p>
+            <button type="button" class="turn" data-turn>Back to the results</button>
+          </div>
+          <ul class="limits">
+            <li><b>No 20-F filers.</b><p>TSM, ASML and ARM aren't covered.</p></li>
+            <li><b>Comparisons sit side by side.</b><p>Each filing is answered on its own, and the answer doesn't compare them.</p></li>
+            <li><b>A figure can carry the wrong duration.</b><p>One held-out answer gave a nine-month total as the quarter's.</p></li>
+            <li><b>The model is small.</b><p>qwen3:8b wrongly declined 2 of 21 answerable held-out questions.</p></li>
+            <li><b>Most eval questions are unchecked.</b><p>Only the 25 held-out questions were checked by hand.</p></li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
-      <div class="label">
-        <h3>One script from clone to server.</h3>
-        <p>Needs Python 3.11+, Docker Desktop and Ollama, all running, and about 7 GB of disk. The script indexes 96 filings, loads XBRL figures and checks every dependency. The first run takes about six minutes on a machine with a GPU, plus downloads.</p>
-        <div class="code-block">
-          <div class="code-head"><span>PowerShell</span><button type="button" class="copy" id="copy">Copy</button></div>
-          <pre id="quickstart"><code>git clone https://github.com/ixtaqq/goldirham-filings.git
+    <section class="leaf" id="run" data-leaf data-die="filings" aria-labelledby="run-title">
+      <div class="face front">
+        <div class="two">
+          <div class="stackup">
+            <h3 id="run-title">One script from clone to server.</h3>
+            <p>Filings runs on your machine as an MCP server. It needs Python 3.11+, Docker Desktop and Ollama, all running, and about 7 GB of disk. The first run takes about six minutes with a GPU, plus downloads.</p>
+            <button type="button" class="turn" data-turn>See the six tools it adds</button>
+          </div>
+          <div class="code">
+            <pre id="quickstart" tabindex="0" aria-label="Setup commands for PowerShell">git clone https://github.com/ixtaqq/goldirham-filings.git
 cd goldirham-filings
-powershell -ExecutionPolicy Bypass -File scripts\setup.ps1</code></pre>
+powershell -ExecutionPolicy Bypass -File scripts\setup.ps1</pre>
+            <button type="button" class="again" id="copy">Copy for PowerShell</button>
+            <p class="small quiet">Indexes 96 filings from <!--@tickers-->.</p>
+          </div>
         </div>
-        <ul class="tickers" id="tickers" aria-label="Covered companies"></ul>
+      </div>
+      <div class="face back">
+        <h3>Six read-only tools for any MCP client.</h3>
+        <dl class="defs"><!--@mcpTools--></dl>
+        <button type="button" class="turn" data-turn>Back to the setup script</button>
       </div>
     </section>
 
-    <section class="sec" id="code" data-section="code" aria-labelledby="code-title">
-      <div class="sec-head">
-        <h2 id="code-title" class="product-name">Read the code.</h2>
-        <p class="lead">Insight, Stack and Filings are public repositories with CI. Lens v2 is private; its showcase explains the method with output from the real pipeline.</p>
-      </div>
-      <div class="label wide">
-        <div class="board-wrap">
-          <table class="repos" id="repos">
-            <thead><tr><th scope="col">Repository</th><th scope="col">Built with</th><th scope="col">Checks</th><th scope="col"><span class="sr-only">Link</span></th></tr></thead>
-            <tbody></tbody>
-          </table>
+    <section class="leaf" id="code" data-leaf data-nav-stop="code" data-die="code" aria-labelledby="code-title">
+      <div class="face front">
+        <div class="two">
+          <div class="stackup">
+            <h2 id="code-title">House rules</h2>
+            <button type="button" class="turn" data-turn>Read the code</button>
+          </div>
+          <ol class="rules"><!--@rules--></ol>
         </div>
-        <h3 class="rules-title">House rules</h3>
-        <ol class="rules" id="rules"></ol>
+      </div>
+      <div class="face back">
+        <div class="two">
+          <h3>Read the code.</h3>
+          <p>Insight, Stack and Filings are public repositories with CI. Lens v2 is private; its showcase explains the method with output from the real pipeline.</p>
+        </div>
+        <ul class="defs"><!--@repos--></ul>
+        <button type="button" class="turn" data-turn>Back to the rules</button>
       </div>
     </section>
 
-    <section class="sec end" data-section="end" aria-labelledby="end-title">
-      <h2 id="end-title" class="display end-title">Check the numbers yourself.</h2>
-      <ul class="doors" id="doors"></ul>
+    <section class="leaf" id="end" data-leaf data-die="code" aria-labelledby="end-title">
+      <div class="face front">
+        <div class="two"><h2 id="end-title">Check the numbers yourself.</h2><ul class="go"><!--@doors--></ul></div>
+      </div>
+      <div class="face back">
+        <div class="two"><p class="h1">Check the code yourself.</p><ul class="go"><!--@doorsBack--></ul></div>
+      </div>
     </section>
   </main>
 
-  <footer class="foot">
-    <p>Built by one developer. <a href="https://aizattaqq.vercel.app/">Portfolio</a> · <a href="https://github.com/ixtaqq">GitHub</a> · <a href="https://www.linkedin.com/in/aizattaqq/">LinkedIn</a></p>
-    <p class="dim">Research and decision support only. Not financial advice.</p>
+  <footer class="foot small">
+    <p>Built by one developer. <a href="https://aizattaqq.vercel.app/">Portfolio</a>, <a href="https://github.com/ixtaqq">GitHub</a>, <a href="https://www.linkedin.com/in/aizattaqq/">LinkedIn</a>.</p>
+    <p class="quiet">Research and decision support only. Not financial advice.</p>
   </footer>
+
+  <button type="button" class="purse" id="purse" aria-label="Flip the coin and turn the page over">
+    <span class="purse-shadow" aria-hidden="true"></span>
+    <canvas id="coin" aria-hidden="true"></canvas>
+  </button>
 
   <script type="module" src="/src/main.js"></script>
 </body>

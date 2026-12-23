@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Vite + Three.js static site (user chose "new standalone site" and a WebGL scene on 2026-11-09). Deploy target: Vercel, replacing goldirham.vercel.app once moved into its repo.
+Vite + Three.js static site (user chose "new standalone site" and a WebGL scene on 2026-11-09, then a full redesign that is minimal but interesting on 2026-12-23). Figures are written into the HTML at build time; the WebGL is one coin. Deploy target: Vercel, replacing goldirham.vercel.app once moved into its repo.
 
 ## Users
 

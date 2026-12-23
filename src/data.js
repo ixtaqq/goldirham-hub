@@ -15,9 +15,11 @@ export const LINKS = {
 export const PRODUCTS = [
   {
     id: "insight",
-    code: "INS",
     name: "Insight",
-    line: "A research desk for the AI build-out. 234 assets, 26 of them scored on upside, safety and AI exposure.",
+    path: "lib/assets.ts",
+    repo: LINKS.insightRepo,
+    repoName: "ixtaqq/Goldirham-Insight",
+    die: { front: { lines: ["26"], unit: "scored assets" }, back: { lines: ["lib/", "assets.ts"] } },
     figure: "26",
     unit: "scored assets",
     source: "lib/assets.ts in ixtaqq/Goldirham-Insight. Each asset is rated 0 to 10 on three factors.",
@@ -26,9 +28,11 @@ export const PRODUCTS = [
   },
   {
     id: "stack",
-    code: "STK",
     name: "Stack",
-    line: "A morning brief on the chips, power and capital behind AI, sent on Telegram at the hour you choose.",
+    path: "src/collector/rss.ts",
+    repo: LINKS.stackRepo,
+    repoName: "ixtaqq/ai-infra-digest",
+    die: { front: { lines: ["68"], unit: "feeds each run" }, back: { lines: ["src/", "collector/", "rss.ts"] } },
     figure: "68",
     unit: "feeds read each run",
     source: "src/collector/rss.ts in ixtaqq/ai-infra-digest. 50 company feeds and 18 industry feeds.",
@@ -37,9 +41,11 @@ export const PRODUCTS = [
   },
   {
     id: "lens",
-    code: "LNS",
     name: "Lens",
-    line: "Numbers before narrative. One private briefing before 08:00 in Kuala Lumpur, every figure computed in Python.",
+    path: "daily.yml",
+    repo: null,
+    repoName: "goldirham-lens-v2",
+    die: { front: { lines: ["07:00"], unit: "MYT" }, back: { lines: ["daily", ".yml"] } },
     figure: "07:00",
     unit: "MYT, first scheduled run",
     source: "daily.yml in the Lens v2 repo. Runs at 07:00 and 07:40 MYT on GitHub Actions.",
@@ -48,9 +54,11 @@ export const PRODUCTS = [
   },
   {
     id: "filings",
-    code: "FIL",
     name: "Filings",
-    line: "Ask the 10-K and 10-Q filings of twelve AI-infrastructure companies. It cites the passage, or it declines.",
+    path: "scripts/setup.ps1",
+    repo: LINKS.filingsRepo,
+    repoName: "ixtaqq/goldirham-filings",
+    die: { front: { lines: ["96"], unit: "filings indexed" }, back: { lines: ["scripts/", "setup.ps1"] } },
     figure: "96",
     unit: "filings indexed",
     source: "scripts/setup.ps1 in ixtaqq/goldirham-filings. Latest two 10-Ks and six 10-Qs for each of 12 companies.",
@@ -58,6 +66,9 @@ export const PRODUCTS = [
     host: "ixtaqq.github.io/goldirham-filings",
   },
 ];
+
+// The coin's face in the Code section and at the end of the page.
+export const CODE_DIE = { front: { lines: ["4"], unit: "repositories" }, back: { lines: ["github", ".com/", "ixtaqq"] } };
 
 // lib/assets.ts in ixtaqq/Goldirham-Insight, file order (ties keep this order).
 export const ASSETS = [
@@ -137,6 +148,19 @@ export const LENS_FIELDS = [
   ["reason", "Reason", "None", "Reason code disputed_bar: price sources disagree on a recent close"],
 ];
 
+// Three mornings from the Lens v2 demo cycle.
+export const LENS_DAYS = [
+  ["0", "Quiet day", "Wed 14 Oct", "setups"],
+  ["1", "Setup day", "Thu 15 Oct", "setup"],
+  ["2", "Degraded data", "Fri 16 Oct", "disputed"],
+];
+
+// reports/pullback_in_uptrend-52df5d457a0c.md
+export const LENS_BACKTEST = [
+  { name: "v1 rules", figure: "0.03R", mean: 0.03, low: -0.25, high: 0.3, rangeName: "90% interval", basis: "106 resolved trades.", unit: "average per resolved trade, v1 rules" },
+  { name: "Random entries", figure: "0.27R", mean: 0.27, low: -0.02, high: 0.57, rangeName: "5th to 95th percentile", basis: "100 runs with the same stops and targets.", unit: "average for random entries" },
+];
+
 export const FILINGS_TOOLS = [
   ["answer_question", "A cited answer or an abstention, with the passages used."],
   ["search_filings", "Ranked passages with ticker, form, period, section and offsets."],
@@ -147,12 +171,13 @@ export const FILINGS_TOOLS = [
 ];
 
 // README.md, Results: held-out v1, 25 questions (eval-all-2026-11-06-heldout-v1.json, retrieval-all-2026-11-06-heldout-v1.json).
+// The last entry is the count behind the rate.
 export const FILINGS_RESULTS = [
-  ["Recall@10", "0.833", "≥ 0.85", false],
-  ["Unanswerable questions declined", "0.50 (2 of 4)", "≥ 0.80", false],
-  ["Answerable questions wrongly declined", "0.095 (2 of 21)", "≤ 0.10", true],
-  ["Citation precision", "0.614", "≥ 0.90", false],
-  ["Answers with unsupported numbers", "0", "0", true],
+  ["Recall@10", "0.833", "≥ 0.85", false, ""],
+  ["Unanswerable questions declined", "0.50", "≥ 0.80", false, "2 of 4"],
+  ["Answerable questions wrongly declined", "0.095", "≤ 0.10", true, "2 of 21"],
+  ["Citation precision", "0.614", "≥ 0.90", false, ""],
+  ["Answers with unsupported numbers", "0", "0", true, ""],
 ];
 
 export const FILINGS_TICKERS = ["NVDA", "AMD", "AVGO", "MSFT", "AMZN", "GOOGL", "META", "INTC", "MU", "AMAT", "LRCX", "KLAC"];

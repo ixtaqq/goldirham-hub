@@ -1,5 +1,5 @@
 ---
-version: 1
+version: 2
 slug: "index-html"
 primary_target: "index.html"
 related_targets: []
@@ -11,14 +11,14 @@ Audience and job: hiring managers and engineers arriving from a CV or GitHub lin
 
 ## Direction contract
 
-THESIS: The hub is a length of songket. Every gold thread is a source and every woven motif is a computed figure, so provenance is something you trace, not a footnote. Refuses the dark-fintech hero with a glossy gold object over a row of stat cards.
+This replaces the songket direction. On 2026-12-23 the user asked for a full redesign, then for it to be minimal but interesting, readable, and free of generic AI styling.
 
-OWN-WORLD: Oxblood and maroon silk ground owns the whole page; gold supplementary weft is the only figure colour; silver thread marks misses, disputes and withdrawals at the same size as wins. Rules are single gold threads, panels are woven labels with a selvedge edge, never glass. Reem Kufi display set on the weave grid, Hanken Grotesk body, tabular figures, JetBrains Mono only for file paths and code.
+THESIS: The page has two sides, like a coin. The front holds the figures and the back holds where they came from, so provenance is one flip away from any number.
 
-STORY: Visitor reads the claim, sees four tools as four motifs on one cloth, scrolls (the crank) through each tool's evidence with its source beside every figure, sees the misses published, opens a tool.
+OWN-WORLD: White front, silver back, ink text, one gold coin. One typeface at normal widths and generous sizes. No panels, badges, icons or decoration.
 
-FIRST VIEWPORT: WebGL songket fills the viewport in perspective, billowing; headline bottom-left over the darkened selvedge; directly under it a four-entry ledger (code, name, live figure, Open) that opens each tool in one click. Hovering an entry reweaves the cloth into that tool's motif. Cursor lifts threads that glow then settle.
+STORY: Visitor reads the claim, sees four tools with a figure and a file each, scrolls through one piece of evidence per tool, turns over whatever they doubt, sees the misses published, opens a tool.
 
-FORM: songket gold weave, position 5 of 7 grounded list. seed:e78edf6bfd19c1a2. Raises: from plankton wake, disturbed threads glow then fade back; from title card, a running-order index strip tracks where on the cloth you are; from automata, one scroll timeline drives the whole cloth with a still frame under reduced motion.
+FIRST VIEWPORT: Claim on the left, a large struck coin on the right carrying "26 scored assets", and the four tools beneath, each one click from opening. Pointing at a tool strikes its figure on the coin.
 
-FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+FORM: One real object doing one job. The coin lands, rolls down the empty right margin as scroll progress, and flips the page.
