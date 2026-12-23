@@ -58,6 +58,8 @@ html[data-side="sources"] .bar { background: var(--silver); }
 .sides [aria-pressed="true"] { font-weight: 600; }
 
 /* ---------- leaves ---------- */
+/* a turning leaf swings wider than the page; unclipped, phones zoom out to fit it */
+main { overflow-x: clip; }
 .leaf { display: grid; position: relative; }
 .face { grid-area: 1 / 1; min-width: 0; padding: clamp(110px, 17vh, 180px) var(--gutter); display: flex; flex-direction: column; gap: clamp(44px, 8vh, 84px); }
 .front { background: var(--paper); }
